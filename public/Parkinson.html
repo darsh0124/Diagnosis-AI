@@ -67,7 +67,7 @@
       });
 
       try {
-        const response = await fetch('http://localhost:5000/predict-parkinson', {
+        const response = await fetch('https://diagnosis-model-9fkf.onrender.com/predict-parkinson', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json'
