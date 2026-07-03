@@ -15,7 +15,7 @@ app.get('/', (req, res) => {
 
 app.post('/predict-parkinson', async (req, res) => {
   try {
-    const response = await axios.post('http://localhost:5000/predict-parkinson', req.body);
+    const response = await axios.post(`${process.env.FLASK_URL || 'http://localhost:5000'}/predict-parkinson`, req.body);
     res.status(200).json(response.data);
   } catch (error) {
     console.error(' Error forwarding to Flask:', error.message);
@@ -25,7 +25,7 @@ app.post('/predict-parkinson', async (req, res) => {
 
 app.post('/predict-diabetes', async (req, res) => {
   try {
-    const response = await axios.post('http://localhost:5000/predict-diabetes', req.body);
+    const response = await axios.post(`${process.env.FLASK_URL || 'http://localhost:5000'}/predict-diabetes`, req.body);
     res.status(200).json(response.data);
   } catch (error) {
     console.error(' Error forwarding to Flask:', error.message);
@@ -35,7 +35,7 @@ app.post('/predict-diabetes', async (req, res) => {
 
 app.post('/predict-heart', async (req, res) => {
   try {
-    const response = await axios.post('http://localhost:5000/predict-heart', req.body);
+    const response = await axios.post(`${process.env.FLASK_URL || 'http://localhost:5000'}/predict-heart`, req.body);
     res.status(200).json(response.data);
   } catch (error) {
     console.error(' Error forwarding to Flask:', error.message);
